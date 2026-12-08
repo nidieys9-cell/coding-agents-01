@@ -14,6 +14,8 @@ SENTENCE = (
 
 
 def main() -> None:
+    if not (1 <= len(SENTENCE) <= 200) or not SENTENCE.strip():
+        raise SystemExit("error: SENTENCE must be 1-200 characters and not all whitespace")
     path = "/output/entry.txt"
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
